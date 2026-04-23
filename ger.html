@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div style="background-color: rgb(5, 5, 66);
+    width: 100%;
+    height: 300px;
+    margin: opx;">
+
+
+        <h1 style="text-align: center;
+        color: white;
+        font-size: 30px;
+        padding-top: 40px;">XYZ-company</h1>
+
+
+        <p  style="text-align: center;
+        color: white;
+        font-size: 25px;
+        ">currancy exchange platform</p>
+
+        <div style="background-color: rgb(246, 246, 248);
+    width: 80%;
+    height: 240px;
+    margin: opx;
+    margin-left: 100px;">
+
+    <div style="display: flex;">  
+         <p style="margin-left: 40px; font-size: 20px; ">amount</p> 
+   
+       <p style="margin-left: 290px; font-size: 20px; ">from</p>
+    
+      <p style="margin-left: 300px; font-size: 20px;">to</p></div>
+    
+
+
+    
+    
+             <input type="text" name="" id="money" placeholder="100" style="width: 150px;
+             height: 30px;
+             text-align: center; 
+             margin-left: 40px;">  
+   
+
+   
+             <select name="fromCurrency" id="from" 
+             style="height: 30px;
+             text-align: center;
+             width: 100px;
+             margin-left: 190px;">
+                <option value="USD">USD</option>
+                <option value="RWF">RWF</option>
+             </select>
+
+
+             <select name="toCurrency" id="to" 
+             name="fromCurrency" id="from" 
+             style="height: 30px;
+             text-align: center;
+             width: 100px;
+             margin-left: 190px;">
+                <option value="USD">USD</option>
+                <option value="RWF">RWF</option>
+             </select>
+             <br>
+
+             <button style="background-color: rgb(5, 5, 66) ;
+             color: white;
+             width: 150px;
+             margin-top: 30px;
+             margin-left: 40px;
+             height: 40px;
+             border-radius: 10px;
+             text-align: center;
+             margin-left: 80%;
+             border: none;" onclick="func()">convert</button>
+
+             <p id="result" style="text-align: center; color:rgb(5, 5, 66)  ;
+             font-size: 26px;"></p>
+        </div>
+
+     
+    </div>
+    
+
+    <script>
+
+
+function func() {
+    const amount = document.getElementById('money').value;
+const from = document.getElementById('from').value;
+const to = document.getElementById('to').value;
+    let convert = 1
+if (from === 'USD' && to === 'RWF') {
+    convert = 1462
+}
+else if (from === 'RWF' && to === 'USD' ) {
+ convert = 0.001
+}
+const convertedAmount = amount * convert
+document.getElementById('result').textContent = `${convertedAmount.toFixed(2)} ${to}`
+}
+
+
+    </script>
+</body>
+</html>
